@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - include:
+      file: 001-create-users.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 002-create-services.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 003-create-master-schedules.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 004-create-appointments.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 005-add-data-checks.yaml
+      relativeToChangelogFile: true
+
+

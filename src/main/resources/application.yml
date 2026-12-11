@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: spa-salon
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/spa_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  jackson:
+    time-zone: Europe/Moscow
+
+app:
+  demo-data: ${APP_DEMO_DATA:true}
+
+logging:
+  level:
+    root: INFO
+    com.example.spasalon: INFO
+  file:
+    name: ${LOG_FILE:logs/spa-salon.log}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

@@ -1,0 +1,46 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-master-schedules
+      author: student
+      logicalFilePath: db/changelog/db.changelog-master.yaml
+      changes:
+        - createTable:
+            tableName: master_schedules
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: master_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: day_of_week
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: start_time
+                  type: TIME
+                  constraints:
+                    nullable: false
+              - column:
+                  name: end_time
+                  type: TIME
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: master_schedules
+            columnNames: master_id, day_of_week
+            constraintName: uq_master_schedule_day
+        - addForeignKeyConstraint:
+            baseTableName: master_schedules
+            baseColumnNames: master_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_schedule_master

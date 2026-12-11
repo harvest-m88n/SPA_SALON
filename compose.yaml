@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: spa_db
+      POSTGRES_USER: spa
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-spa-local-password}
+    volumes:
+      - spa_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spa -d spa_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/spa_db
+      DB_USER: spa
+      DB_PASSWORD: ${DB_PASSWORD:-spa-local-password}
+      APP_DEMO_DATA: ${APP_DEMO_DATA:-true}
+      LOG_FILE: /app/logs/spa-salon.log
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./logs:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  spa_data:

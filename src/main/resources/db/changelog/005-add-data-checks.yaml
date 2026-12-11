@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-add-data-checks
+      author: student
+      logicalFilePath: db/changelog/db.changelog-master.yaml
+      changes:
+        - sql:
+            sql: ALTER TABLE spa_services ADD CONSTRAINT chk_service_duration CHECK (duration_minutes IN (30, 60, 90))
+        - sql:
+            sql: ALTER TABLE spa_services ADD CONSTRAINT chk_service_price CHECK (price > 0)
+        - sql:
+            sql: ALTER TABLE master_schedules ADD CONSTRAINT chk_schedule_day CHECK (day_of_week BETWEEN 1 AND 7)
+        - sql:
+            sql: ALTER TABLE master_schedules ADD CONSTRAINT chk_schedule_time CHECK (start_time < end_time)
+        - sql:
+            sql: ALTER TABLE appointments ADD CONSTRAINT chk_appointment_time CHECK (end_at > start_at)
+        - sql:
+            sql: ALTER TABLE users ADD CONSTRAINT chk_user_role CHECK (role IN ('CLIENT', 'MASTER', 'ADMIN'))
+        - sql:
+            sql: ALTER TABLE appointments ADD CONSTRAINT chk_appointment_status CHECK (status IN ('BOOKED', 'COMPLETED', 'CANCELLED'))
+
+
+
+

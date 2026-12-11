@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPA-салон — SPA</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body class="app-page">
+  <header class="topbar">
+    <a class="brand" href="/app.html"><span class="brand-mark small steam-mark" aria-hidden="true">♨</span><span><b>SPA</b></span></a>
+    <div class="user-tools"><span id="currentUser" class="user-name"></span><button id="logoutButton" class="button light small-button">Выйти</button></div>
+  </header>
+  <main class="page-wrap">
+    <div class="page-heading">
+      <div><h1>Панель управления</h1></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="appointmentsPanel">Записи</button>
+      <button class="tab" data-tab="bookingPanel" id="bookingTab">Новая запись</button>
+      <button class="tab client-only" data-tab="profilePanel">Мой профиль</button>
+      <button class="tab" data-tab="servicesPanel">Услуги</button>
+      <button class="tab admin-only" data-tab="usersPanel">Пользователи</button>
+      <button class="tab schedule-tab" data-tab="schedulePanel">Расписание</button>
+      <button class="tab admin-only" data-tab="statisticsPanel">Статистика</button>
+      <a class="tab-link" href="/about.html">Об авторе</a>
+    </nav>
+    <div id="notice" class="notice" role="status"></div>
+
+    <section class="panel active" id="appointmentsPanel">
+      <div class="section-heading"><div><h2>Записи</h2></div></div>
+      <div class="toolbar"><input id="appointmentSearch" placeholder="Поиск по клиенту, мастеру или услуге"><select id="appointmentSort"><option value="date">Сначала ближайшие</option><option value="dateDesc">Сначала поздние</option><option value="createdDesc">Сначала новые</option></select><button id="appointmentSearchButton" class="button secondary">Найти</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Клиент</th><th>Мастер</th><th>Услуга</th><th>Дата и время</th><th>Статус</th><th>Действие</th></tr></thead><tbody id="appointmentsTable"></tbody></table></div>
+    </section>
+
+    <section class="panel" id="bookingPanel">
+      <div class="section-heading"><div><h2>Новая запись</h2></div></div>
+      <form id="bookingForm" class="form-grid">
+        <label>Услуга<select id="bookingService" required></select></label>
+        <label>Мастер<select id="bookingMaster" required></select></label>
+        <label>Дата<input id="bookingDate" type="date" required></label>
+        <label class="wide">Свободное время<select id="bookingTime" required><option value="">Выберите услугу, мастера и дату</option></select></label>
+        <div class="wide"><button class="button primary" type="submit">Записаться</button></div>
+      </form>
+    </section>
+
+    <section class="panel" id="profilePanel">
+      <div class="section-heading"><div><h2>Мой профиль</h2></div></div>
+      <form id="profileForm" class="form-grid compact-form">
+        <label>ФИО<input id="profileName" required maxlength="120"></label>
+        <label>Email<input id="profileEmail" type="email" readonly></label>
+        <label>Телефон<input id="profilePhone" maxlength="40"></label>
+        <div class="wide form-buttons"><button class="button primary" type="submit">Сохранить профиль</button></div>
+      </form>
+    </section>
+
+    <section class="panel" id="servicesPanel">
+      <div class="section-heading"><div><h2>Услуги салона</h2></div></div>
+      <div class="toolbar"><input id="serviceSearch" placeholder="Название услуги"><select id="serviceSort"><option value="name">По названию</option><option value="price">По цене</option><option value="duration">По длительности</option></select><button id="serviceSearchButton" class="button secondary">Найти</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Название</th><th>Описание</th><th>Длительность</th><th>Цена</th><th class="admin-only">Действие</th></tr></thead><tbody id="servicesTable"></tbody></table></div>
+      <form id="serviceForm" class="admin-only form-grid compact-form">
+        <h3 class="wide" id="serviceFormTitle">Добавить услугу</h3>
+        <input id="serviceId" type="hidden">
+        <label>Название<input id="serviceName" required maxlength="100"></label>
+        <label>Длительность, минут<input id="serviceDuration" type="number" min="30" max="90" step="30" value="60" required></label>
+        <label>Цена<input id="servicePrice" type="number" min="1" step="0.01" required></label>
+        <label class="wide">Описание<input id="serviceDescription" required maxlength="500"></label>
+        <label class="check-label"><input id="serviceActive" type="checkbox" checked> Услуга активна</label>
+        <div class="wide form-buttons"><button class="button primary" type="submit">Сохранить</button><button id="serviceReset" class="button light" type="button">Очистить</button></div>
+      </form>
+    </section>
+
+    <section class="panel" id="usersPanel">
+      <div class="section-heading"><div><h2>Пользователи</h2></div></div>
+      <div class="toolbar"><input id="userSearch" placeholder="ФИО или email"><select id="userSort"><option value="name">Имя: А–Я</option><option value="nameDesc">Имя: Я–А</option><option value="email">Email: А–Я</option><option value="emailDesc">Email: Я–А</option><option value="date">Сначала старые регистрации</option><option value="dateDesc">Сначала новые регистрации</option></select><button id="userSearchButton" class="button secondary">Найти</button></div>
+      <div class="table-wrap"><table><thead><tr><th>ФИО</th><th>Email</th><th>Телефон</th><th>Роль</th><th>Действие</th></tr></thead><tbody id="usersTable"></tbody></table></div>
+      <form id="userForm" class="admin-only form-grid compact-form">
+        <h3 class="wide">Создать пользователя</h3>
+        <label>ФИО<input id="userFullName" required maxlength="120"></label>
+        <label>Email<input id="userEmail" type="email" required maxlength="180"></label>
+        <label>Телефон<input id="userPhone" maxlength="40"></label>
+        <label>Пароль<input id="userPassword" type="password" required minlength="8" maxlength="72" autocomplete="new-password"></label>
+        <label>Роль<select id="userRole" required><option value="CLIENT">Клиент</option><option value="MASTER">Мастер</option><option value="ADMIN">Администратор</option></select></label>
+        <div class="wide form-buttons"><button class="button primary" type="submit">Создать пользователя</button><button id="userReset" class="button light" type="button">Очистить</button></div>
+      </form>
+    </section>
+
+    <section class="panel" id="schedulePanel">
+      <div class="section-heading"><div><h2>Расписание мастеров</h2></div></div>
+      <div class="toolbar"><input id="scheduleSearch" placeholder="Поиск по имени, фамилии или отчеству мастера" aria-label="Поиск мастера по ФИО"><select id="scheduleSort" aria-label="Сортировка расписания"><option value="masterName">Мастер: А–Я</option><option value="masterNameDesc">Мастер: Я–А</option><option value="day">День: Пн–Вс</option><option value="dayDesc">День: Вс–Пн</option></select><button id="scheduleSearchButton" class="button secondary" type="button">Найти</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Мастер</th><th>День недели</th><th>Начало</th><th>Окончание</th><th class="admin-only">Действие</th></tr></thead><tbody id="scheduleTable"></tbody></table></div>
+      <form id="scheduleForm" class="admin-only form-grid compact-form">
+        <h3 class="wide" id="scheduleFormTitle">Добавить рабочее время</h3>
+        <input id="scheduleId" type="hidden">
+        <label>Мастер<select id="scheduleMaster" required></select></label>
+        <label>День недели<select id="scheduleDay" required><option value="1">Понедельник</option><option value="2">Вторник</option><option value="3">Среда</option><option value="4">Четверг</option><option value="5">Пятница</option><option value="6">Суббота</option><option value="7">Воскресенье</option></select></label>
+        <label>Начало<input id="scheduleStart" type="time" value="09:00" required></label>
+        <label>Окончание<input id="scheduleEnd" type="time" value="18:00" required></label>
+        <div class="wide form-buttons"><button class="button primary" type="submit">Сохранить</button><button id="scheduleReset" class="button light" type="button">Очистить</button></div>
+      </form>
+    </section>
+
+    <section class="panel" id="statisticsPanel">
+      <div class="section-heading"><div><h2>Статистика</h2></div></div>
+      <div class="stats-grid" id="statisticsCards"></div>
+    </section>
+    
+  </main>
+</body>
+</html>

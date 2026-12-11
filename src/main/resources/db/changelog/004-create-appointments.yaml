@@ -1,0 +1,85 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-appointments
+      author: student
+      logicalFilePath: db/changelog/db.changelog-master.yaml
+      changes:
+        - createTable:
+            tableName: appointments
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: client_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: master_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: service_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: start_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: end_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: appointments
+            baseColumnNames: client_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_appointment_client
+        - addForeignKeyConstraint:
+            baseTableName: appointments
+            baseColumnNames: master_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_appointment_master
+        - addForeignKeyConstraint:
+            baseTableName: appointments
+            baseColumnNames: service_id
+            referencedTableName: spa_services
+            referencedColumnNames: id
+            constraintName: fk_appointment_service
+        - createIndex:
+            tableName: appointments
+            indexName: idx_appointment_master_start
+            columns:
+              - column:
+                  name: master_id
+              - column:
+                  name: start_at
+        - createIndex:
+            tableName: appointments
+            indexName: idx_appointment_client_start
+            columns:
+              - column:
+                  name: client_id
+              - column:
+                  name: start_at
